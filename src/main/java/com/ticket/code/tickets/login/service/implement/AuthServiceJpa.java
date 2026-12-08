@@ -106,6 +106,14 @@ public class AuthServiceJpa implements IAuthService {
                 ? user.getArea().getName()
                 : null;
 
+        Long branchID = user.getBranch() != null
+                ? user.getBranch().getBranchID()
+                : null;
+
+        String branchName = user.getBranch() != null
+                ? user.getBranch().getName()
+                : null;
+
         String fullName = user.getName() + " "
                 + user.getApPaterno() + " "
                 + user.getApMaterno();
@@ -117,7 +125,9 @@ public class AuthServiceJpa implements IAuthService {
                 user.getEmail(),
                 user.getRole().name(),
                 areaID,
-                areaName
+                areaName,
+                branchID,
+                branchName
         );
     }
 

@@ -1,18 +1,12 @@
 package com.ticket.code.tickets.ticket.model;
 
-import com.ticket.code.tickets.Priority.entity.PriorityEntity;
 import com.ticket.code.tickets.Priority.model.PriorityModel;
-import com.ticket.code.tickets.area.entity.AreaEntity;
 import com.ticket.code.tickets.area.model.AreaModel;
-import com.ticket.code.tickets.comment.entity.TicketCommentEntity;
 import com.ticket.code.tickets.comment.model.TicketCommentModel;
-import com.ticket.code.tickets.kind.entity.KindEntity;
 import com.ticket.code.tickets.kind.model.KindModel;
-import com.ticket.code.tickets.project.entity.ProjectEntity;
 import com.ticket.code.tickets.project.model.ProjectModel;
-import com.ticket.code.tickets.status.entity.StatusEntity;
 import com.ticket.code.tickets.status.model.StatusModel;
-import com.ticket.code.tickets.usuarios.entity.UserEntity;
+import com.ticket.code.tickets.sucursal.model.BranchModel;
 import com.ticket.code.tickets.usuarios.model.UserModel;
 
 import java.util.ArrayList;
@@ -48,6 +42,8 @@ public class TicketModel {
     private PriorityModel priorityID;
 
     private StatusModel statusID;
+
+    private BranchModel branchID;
 
     private List<TicketCommentModel> comments = new ArrayList<>();
 
@@ -153,6 +149,14 @@ public class TicketModel {
 
     public void setStatusID(StatusModel statusID) {
         this.statusID = statusID;
+    }
+
+    public BranchModel getBranchID() {
+        return branchID;
+    }
+
+    public void setBranchID(BranchModel branchID) {
+        this.branchID = branchID;
     }
 
     public List<TicketCommentModel> getComments() {

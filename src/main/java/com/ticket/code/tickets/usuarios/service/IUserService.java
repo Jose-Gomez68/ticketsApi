@@ -20,4 +20,8 @@ public interface IUserService {
 
     Optional<UserModel> findByEmailIgnoreCase(String email);
 
+    List<UserModel> findBySucursalID(Long sucursalID);
+
+    UserModel changeSucursal(Long userID, Long sucursalID, String updatedBy);
+
 }

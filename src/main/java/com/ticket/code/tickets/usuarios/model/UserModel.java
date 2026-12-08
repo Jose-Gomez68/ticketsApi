@@ -28,6 +28,10 @@ public class UserModel {
 
     private String areaName;
 
+    private Long sucursalID;
+
+    private String sucursalName;
+
     private String createBy;
 
     private Date createDate;
@@ -174,5 +178,21 @@ public class UserModel {
 
     public void setAreaName(String areaName) {
         this.areaName = areaName;
+    }
+
+    public Long getSucursalID() {
+        return sucursalID;
+    }
+
+    public void setSucursalID(Long sucursalID) {
+        this.sucursalID = sucursalID;
+    }
+
+    public String getSucursalName() {
+        return sucursalName;
+    }
+
+    public void setSucursalName(String sucursalName) {
+        this.sucursalName = sucursalName;
     }
 }

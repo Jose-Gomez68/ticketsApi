@@ -61,6 +61,30 @@ public class UserController {
 
     }
 
+    @GetMapping(path = "/sucursal/{sucursalID}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ApiResponse<List<UserModel>>> getUsersBySucursal(@PathVariable("sucursalID") Long sucursalID) {
+        List<UserModel> list = userServ.findBySucursalID(sucursalID);
+        String message = list.isEmpty() ? "No se encontraron usuarios para esta sucursal" : "Usuarios encontrados";
+        return ResponseEntity.ok(new ApiResponse<>(true, message, list));
+    }
+
+    @PutMapping("/{userID}/sucursal/{sucursalID}")
+    public ResponseEntity<ApiResponse<UserModel>> changeUserSucursal(
+            @PathVariable("userID") Long userID,
+            @PathVariable("sucursalID") Long sucursalID,
+            @RequestParam(required = false) String updatedBy) {
+        try {
+            UserModel updated = userServ.changeSucursal(userID, sucursalID, updatedBy);
+            return ResponseEntity.ok(new ApiResponse<>(true, "Sucursal del usuario actualizada correctamente.", updated));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiResponse<>(false, e.getMessage(), null));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(new ApiResponse<>(false, "Ocurrió un error al cambiar la sucursal del usuario: " + e.getMessage(), null));
+        }
+    }
+
     @PostMapping("/createUser")
     public ResponseEntity<ApiResponse<UserModel>> createUser(@RequestBody UserModel user) {
 

@@ -23,4 +23,6 @@ public interface ITicketService {
 
     Optional<TicketModel> findByTitleIgnoreCase(String name);
 
+    List<TicketModel> findBySucursalID(Long sucursalID);
+
 }

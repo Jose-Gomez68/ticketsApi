@@ -6,6 +6,7 @@ import com.ticket.code.tickets.comment.model.TicketCommentConverter;
 import com.ticket.code.tickets.kind.model.KindConverter;
 import com.ticket.code.tickets.project.model.ProjectConverter;
 import com.ticket.code.tickets.status.model.StatusConverter;
+import com.ticket.code.tickets.sucursal.model.BranchConverter;
 import com.ticket.code.tickets.ticket.entity.TicketEntity;
 import com.ticket.code.tickets.usuarios.model.UserConverter;
 
@@ -37,6 +38,7 @@ public class TicketConverter {
         model.setAreaID(AreaConverter.convertToModel(entity.getAreaID()));
         model.setPriorityID(PriorityConverter.convertToModel(entity.getPriorityID()));
         model.setStatusID(StatusConverter.convertToModel(entity.getStatusID()));
+        model.setBranchID(BranchConverter.convertToModel(entity.getBranchID()));
 
         model.setComments(
                 entity.getComments().stream()
@@ -69,6 +71,7 @@ public class TicketConverter {
         entity.setAreaID(AreaConverter.convertToEntity(model.getAreaID()));
         entity.setPriorityID(PriorityConverter.convertToEntity(model.getPriorityID()));
         entity.setStatusID(StatusConverter.convertToEntity(model.getStatusID()));
+        entity.setBranchID(BranchConverter.convertToEntity(model.getBranchID()));
 
         entity.setComments(
                 model.getComments().stream()

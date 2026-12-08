@@ -6,6 +6,7 @@ import com.ticket.code.tickets.Priority.entity.PriorityEntity;
 import com.ticket.code.tickets.area.entity.AreaEntity;
 import com.ticket.code.tickets.project.entity.ProjectEntity;
 import com.ticket.code.tickets.status.entity.StatusEntity;
+import com.ticket.code.tickets.sucursal.entity.BranchEntity;
 import com.ticket.code.tickets.usuarios.entity.UserEntity;
 import jakarta.persistence.*;
 
@@ -66,6 +67,10 @@ public class TicketEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "statusID")
     private StatusEntity statusID;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "branchID")
+    private BranchEntity branchID;
 
     @OneToMany(
             mappedBy = "ticket",
@@ -188,6 +193,14 @@ public class TicketEntity {
 
     public void setStatusID(StatusEntity statusID) {
         this.statusID = statusID;
+    }
+
+    public BranchEntity getBranchID() {
+        return branchID;
+    }
+
+    public void setBranchID(BranchEntity branchID) {
+        this.branchID = branchID;
     }
 
     public List<TicketCommentEntity> getComments() {

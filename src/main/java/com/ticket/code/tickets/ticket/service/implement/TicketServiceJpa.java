@@ -5,12 +5,14 @@ import com.ticket.code.tickets.area.repository.AreaRepository;
 import com.ticket.code.tickets.kind.repository.KindRepository;
 import com.ticket.code.tickets.project.repository.ProjectRepository;
 import com.ticket.code.tickets.status.repository.StatusRepository;
+import com.ticket.code.tickets.sucursal.repository.BranchRepository;
 import com.ticket.code.tickets.ticket.entity.TicketEntity;
 import com.ticket.code.tickets.ticket.model.TicketConverter;
 import com.ticket.code.tickets.ticket.model.TicketCreateModel;
 import com.ticket.code.tickets.ticket.model.TicketModel;
 import com.ticket.code.tickets.ticket.repository.TicketRepository;
 import com.ticket.code.tickets.ticket.service.ITicketService;
+import com.ticket.code.tickets.usuarios.entity.UserEntity;
 import com.ticket.code.tickets.usuarios.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
@@ -50,6 +52,9 @@ public class TicketServiceJpa implements ITicketService {
 
     @Autowired
     private StatusRepository statusRepository;
+
+    @Autowired
+    private BranchRepository branchRepository;
 
     @Override
     public List<TicketModel> allTicket() {
@@ -134,6 +139,14 @@ public class TicketServiceJpa implements ITicketService {
         return Optional.of(convertToModel(entity));
     }
 
+    @Override
+    public List<TicketModel> findBySucursalID(Long sucursalID) {
+        return rep.findByBranchID_BranchIDAndActiveTrueOrderByCreatedDateDesc(sucursalID)
+                .stream()
+                .map(TicketConverter::convertToModel)
+                .toList();
+    }
+
 
     private TicketEntity convertToEntity2(TicketCreateModel model) {
 
@@ -153,11 +166,10 @@ public class TicketServiceJpa implements ITicketService {
                                 new RuntimeException("Tipo de ticket no encontrado"))
         );
 
-        entity.setUser(
-                userRepository.findById(model.getUser())
-                        .orElseThrow(() ->
-                                new RuntimeException("Usuario creador no encontrado"))
-        );
+        UserEntity creator = userRepository.findById(model.getUser())
+                .orElseThrow(() ->
+                        new RuntimeException("Usuario creador no encontrado"));
+        entity.setUser(creator);
 
         // El ticket puede crearse sin un usuario asignado
         if (model.getAssignedID() != null) {
@@ -191,6 +203,17 @@ public class TicketServiceJpa implements ITicketService {
                         .orElseThrow(() ->
                                 new RuntimeException("Estado no encontrado"))
         );
+
+        // Si no se envía sucursalID explícitamente, hereda la sucursal actual del usuario creador
+        if (model.getBranchID() != null) {
+            entity.setBranchID(
+                    branchRepository.findById(model.getBranchID())
+                            .orElseThrow(() ->
+                                    new RuntimeException("Sucursal no encontrada"))
+            );
+        } else if (creator.getBranch() != null) {
+            entity.setBranchID(creator.getBranch());
+        }
 
         entity.setUpdatedDate(new Date());
 

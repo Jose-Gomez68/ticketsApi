@@ -17,4 +17,6 @@ public interface TicketRepository extends JpaRepository<TicketEntity, Long> {
 
     List<TicketEntity> findByAreaID_AreaIDAndActiveTrueOrderByCreatedDateDesc(Long areaID);//ticket eliminados recientes
 
+    List<TicketEntity> findByBranchID_BranchIDAndActiveTrueOrderByCreatedDateDesc(Long sucursalID);
+
 }

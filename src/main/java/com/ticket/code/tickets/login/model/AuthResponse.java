@@ -9,6 +9,8 @@ public class AuthResponse {
     private String role;
     private Long areaID;
     private String areaName;
+    private Long branchID;
+    private String branchName;
 
     public AuthResponse(
             Long userID,
@@ -17,7 +19,9 @@ public class AuthResponse {
             String email,
             String role,
             Long areaID,
-            String areaName) {
+            String areaName,
+            Long branchID,
+            String branchName) {
 
         this.userID = userID;
         this.userName = userName;
@@ -26,6 +30,8 @@ public class AuthResponse {
         this.role = role;
         this.areaID = areaID;
         this.areaName = areaName;
+        this.branchID = branchID;
+        this.branchName = branchName;
     }
 
     public Long getUserID() { return userID; }
@@ -35,4 +41,6 @@ public class AuthResponse {
     public String getRole() { return role; }
     public Long getAreaID() { return areaID; }
     public String getAreaName() { return areaName; }
+    public Long getBranchID() { return branchID; }
+    public String getBranchName() { return branchName; }
 }

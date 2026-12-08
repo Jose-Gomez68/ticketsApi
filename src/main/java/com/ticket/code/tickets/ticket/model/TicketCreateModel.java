@@ -32,6 +32,8 @@ public class TicketCreateModel {
 
     private Long statusID;
 
+    private Long branchID;
+
     public Long getTicketID() {
         return ticketID;
     }
@@ -134,5 +136,13 @@ public class TicketCreateModel {
 
     public void setStatusID(Long statusID) {
         this.statusID = statusID;
+    }
+
+    public Long getBranchID() {
+        return branchID;
+    }
+
+    public void setBranchID(Long branchID) {
+        this.branchID = branchID;
     }
 }

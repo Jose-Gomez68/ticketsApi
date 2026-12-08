@@ -2,6 +2,9 @@ package com.ticket.code.tickets.usuarios.service.implement;
 
 import com.ticket.code.tickets.area.entity.AreaEntity;
 import com.ticket.code.tickets.area.repository.AreaRepository;
+
+import com.ticket.code.tickets.sucursal.entity.BranchEntity;
+import com.ticket.code.tickets.sucursal.repository.BranchRepository;
 import com.ticket.code.tickets.usuarios.entity.UserEntity;
 import com.ticket.code.tickets.usuarios.model.UserConverter;
 import com.ticket.code.tickets.usuarios.model.UserModel;
@@ -32,6 +35,9 @@ public class UserServiceJpa implements IUserService {
     private AreaRepository areaRep;          // el repository de tu AreaEntity
 
     @Autowired
+    private BranchRepository sucursalRep;
+
+    @Autowired
     private PasswordEncoder passwordEncoder; // BCrypt (bean de Spring Security)
 
     @Override
@@ -51,6 +57,7 @@ public class UserServiceJpa implements IUserService {
         entity.setUserID(null);                                   // asegura que sea INSERT
         entity.setPassword(passwordEncoder.encode(user.getPassword()));
         entity.setArea(resolveArea(user));
+        entity.setBranch(resolveSucursal(user));
 
         UserEntity saved = rep.save(entity);
         return convertToModel(saved);
@@ -75,6 +82,7 @@ public class UserServiceJpa implements IUserService {
         entity.setEmail(user.getEmail());
         entity.setRole(user.getRole());
         entity.setArea(resolveArea(user));
+        entity.setBranch(resolveSucursal(user));
         entity.setUpdatedBy(user.getUpdatedBy());
 
         // Solo cambia el password si mandan uno nuevo
@@ -132,6 +140,36 @@ public class UserServiceJpa implements IUserService {
 
     }
 
+    @Override
+    public List<UserModel> findBySucursalID(Long sucursalID) {
+        return rep.findByBranch_BranchID(sucursalID)
+                .stream()
+                .map(UserConverter::convertToModel)
+                .toList();
+    }
+
+    @Transactional
+    @Override
+    public UserModel changeSucursal(Long userID, Long sucursalID, String updatedBy) {
+        UserEntity entity = rep.findByUserID(userID);
+        if (entity == null) {
+            throw new IllegalArgumentException("Usuario no encontrado");
+        }
+
+        BranchEntity sucursal = sucursalID == null
+                ? null
+                : sucursalRep.findById(sucursalID)
+                .orElseThrow(() -> new IllegalArgumentException("Sucursal no encontrada"));
+
+        entity.setBranch(sucursal);
+        if (updatedBy != null && !updatedBy.isBlank()) {
+            entity.setUpdatedBy(updatedBy);
+        }
+
+        UserEntity saved = rep.save(entity);
+        return convertToModel(saved);
+    }
+
     private void validateRoleAndArea(UserModel user) {
         if (user.getRole() == null) {
             throw new IllegalArgumentException("El tipo de usuario es obligatorio");
@@ -149,6 +187,14 @@ public class UserServiceJpa implements IUserService {
         }
         return areaRep.findById(user.getAreaID())
                 .orElseThrow(() -> new IllegalArgumentException("Área no encontrada"));
+    }
+
+    private BranchEntity resolveSucursal(UserModel user) {
+        if (user.getSucursalID() == null) {
+            return null;
+        }
+        return sucursalRep.findById(user.getSucursalID())
+                .orElseThrow(() -> new IllegalArgumentException("Sucursal no encontrada"));
     }
 
 

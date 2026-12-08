@@ -9,6 +9,9 @@ public class UserConverter {
     }
 
     public static UserModel convertToModel(UserEntity entity) {
+        if (entity == null) {
+            return null;
+        }
 
         UserModel model = new UserModel();
 
@@ -28,6 +31,10 @@ public class UserConverter {
         if (entity.getArea() != null) {                     // NUEVO
             model.setAreaID(entity.getArea().getAreaID());
             model.setAreaName(entity.getArea().getName());
+        }
+        if (entity.getBranch() != null) {
+            model.setSucursalID(entity.getBranch().getBranchID());
+            model.setSucursalName(entity.getBranch().getName());
         }
         model.setCreateBy(entity.getCreateBy());
         model.setCreateDate(entity.getCreateDate());

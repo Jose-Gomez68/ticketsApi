@@ -107,6 +107,13 @@ public class TicketController {
 
     }
 
+    @GetMapping("/sucursal/{sucursalID}")
+    public ResponseEntity<ApiResponse<List<TicketModel>>> getTicketsBySucursal(@PathVariable("sucursalID") Long sucursalID) {
+        List<TicketModel> list = serv.findBySucursalID(sucursalID);
+        String message = list.isEmpty() ? "No se encontraron tickets para esta sucursal" : "tickets encontrados.";
+        return ResponseEntity.ok(new ApiResponse<>(true, message, list));
+    }
+
     @PostMapping("/createTicket")
     public ResponseEntity<ApiResponse<TicketModel>> createTicket(
             @RequestBody TicketCreateModel ticket) {

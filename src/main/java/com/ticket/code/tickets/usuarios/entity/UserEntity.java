@@ -1,6 +1,7 @@
 package com.ticket.code.tickets.usuarios.entity;
 
 import com.ticket.code.tickets.area.entity.AreaEntity;
+import com.ticket.code.tickets.sucursal.entity.BranchEntity;
 import com.ticket.code.tickets.usuarios.model.UserRole;
 import jakarta.persistence.*;
 
@@ -43,6 +44,10 @@ public class UserEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "areaID") // nullable, porque el ADMIN no tiene
     private AreaEntity area;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "branchID")
+    private BranchEntity branch;
 
     @Column(name = "createdBy")
     private String createdBy;
@@ -188,6 +193,14 @@ public class UserEntity {
 
     public void setArea(AreaEntity area) {
         this.area = area;
+    }
+
+    public BranchEntity getBranch() {
+        return branch;
+    }
+
+    public void setBranch(BranchEntity branch) {
+        this.branch = branch;
     }
 
     public String getCreatedBy() {
